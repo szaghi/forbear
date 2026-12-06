@@ -10,8 +10,7 @@
 
 /* forbear: Shiro-nuki in Original (Catppuccin Latte by day, Mocha by night), Sumi family */
 :root {
-  --vp-font-family-mono: 'Forbear Segments', ui-monospace, 'Menlo', 'Monaco', 'Consolas', 'Liberation Mono', 'Courier New',
-    monospace;
+  --vp-font-family-mono: 'Forbear Segments', 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
   --vp-c-bg: #eff1f5;
   --vp-c-bg-alt: #e6e9ef;
   --vp-c-bg-elv: #f7f8fa;
@@ -27,7 +26,6 @@
   --vp-home-hero-name-color: #4c4f69;
   --vp-home-hero-name-background: none;
   --vp-home-hero-image-background-image: none;
-  --vp-font-family-base: Inter, ui-sans-serif, system-ui, sans-serif;
   --forbear-now: #179299;
   --forbear-shadow: 0 18px 50px -12px rgba(30, 30, 46, 0.30);
 }
@@ -48,7 +46,7 @@
   --forbear-now: #94e2d5;
   --forbear-shadow: 0 18px 50px -12px rgba(0, 0, 0, 0.75);
 }
-.VPHero .name { font-family: 'Shippori Mincho', serif; font-weight: 800; letter-spacing: 0.04em; }
+.VPHero .name { font-family: var(--sumi-font-display); font-weight: var(--sumi-font-display-weight); letter-spacing: var(--sumi-font-display-tracking); }
 
 /* a terminal recording: rounded, lifted, never wider than the column */
 img.gif {

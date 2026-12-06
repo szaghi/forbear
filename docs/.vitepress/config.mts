@@ -64,9 +64,6 @@ export default withMermaid({
     ['link', { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/forbear/favicon-32.png' }],
     ['link', { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/forbear/favicon-16.png' }],
     ['link', { rel: 'apple-touch-icon', sizes: '180x180', href: '/forbear/apple-touch-icon.png' }],
-    ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
-    ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
-    ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@800&family=Inter:wght@400;500;600;700&display=swap' }],
   ],
   // the Open Graph card: the preview social sites and chats show for a link to these pages; the image,
   // docs/public/og.png, is made by scripts/og_card.py (and is also the GitHub social preview)
