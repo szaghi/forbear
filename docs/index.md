@@ -3,14 +3,17 @@ layout: home
 
 hero:
   name: forbear
-  text: Progress bars for Fortran
-  tagline: "Bars, spinners, ETA and messages for long-running Fortran programs: one object, three calls, pure Fortran 2008. On a terminal it animates; in a batch log it writes clean lines."
+  text: Progress bars for long-running Fortran programs
+  tagline: "Fortran (progress) B(e)ar environment: Progress bars, spinners, ETA and messages in pure Fortran 2008: one object, three calls — <code>initialize</code>, <code>start</code>, <code>update</code>. On a terminal the bar animates in place; in the log of a batch job it writes clean lines. The <code>e</code> is mute: say <em>forbar</em>."
   image:
     light: /logo.svg
     dark: /logo-dark.svg
-    alt: forbear
+    alt: "forbear (Fortran (progress) B(e)ar environment), an ink progress bar of moon-phase cells, the newest one lit in teal, on squared paper"
   actions:
     - theme: brand
+      text: Quick start
+      link: /guide/install
+    - theme: alt
       text: Tutorial
       link: /manual/tutorial/01-first-bar
     - theme: alt
@@ -30,8 +33,8 @@ features:
   - icon:
       light: /icons/layout.svg
       dark: /icons/layout-dark.svg
-      width: 48
-      height: 48
+      width: 44
+      height: 44
     title: Your layout, your fields
     details: "One template lays the line out, '{bar:30} {percent:yellow} ETA {eta}'; a field of your own shows the residual of your solver, or anything else."
     link: /manual/tutorial/09-templates
@@ -39,8 +42,8 @@ features:
   - icon:
       light: /icons/eta.svg
       dark: /icons/eta-dark.svg
-      width: 48
-      height: 48
+      width: 44
+      height: 44
     title: ETA, speed, count, summary
     details: "A smoothed speed and the time to the end, the count of steps done, start and end time, a closing line with duration and throughput."
     link: /manual/tutorial/04-reports
@@ -48,8 +51,8 @@ features:
   - icon:
       light: /icons/talk.svg
       dark: /icons/talk-dark.svg
-      width: 48
-      height: 48
+      width: 44
+      height: 44
     title: Talk while it runs
     details: "bar%write prints a line above the running bar, update(message=) shows the residual of the step at its end, suspend and resume let a library print freely: no broken lines."
     link: /manual/tutorial/06-terminal
@@ -57,8 +60,8 @@ features:
   - icon:
       light: /icons/nested.svg
       dark: /icons/nested-dark.svg
-      width: 48
-      height: 48
+      width: 44
+      height: 44
     title: Nested and open-ended loops
     details: "One bar per loop level, each on its own line; a bar for a solver that runs until it converges; finish for a loop left early."
     link: /manual/tutorial/07-nested
@@ -66,8 +69,8 @@ features:
   - icon:
       light: /icons/logs.svg
       dark: /icons/logs-dark.svg
-      width: 48
-      height: 48
+      width: 44
+      height: 44
     title: Batch jobs and logs
     details: "Not on a terminal, the bar writes a plain line every 10%: no carriage returns, no escape codes in your SLURM log; a line every ten minutes, if asked. One variable turns it off."
     link: /manual/tutorial/08-logs
@@ -75,21 +78,45 @@ features:
   - icon:
       light: /icons/colour.svg
       dark: /icons/colour-dark.svg
-      width: 48
-      height: 48
+      width: 44
+      height: 44
     title: Smooth, coloured, Unicode
-    details: "Eighth-of-a-cell partial blocks, 17 colours, 24-bit #rrggbb and 16 styles for every element, colour zones, rising ramps, a scanner pulse, seven-segment digits and dashboard themes, any Unicode string, 40 spinners."
+    details: "Eighth-of-a-cell partial blocks, 17 colours, 24-bit #rrggbb and 16 styles for every element, any Unicode string, 40 spinners."
     link: /guide/styling
     linkText: Colours and styles
+  - icon:
+      light: /icons/dashboard.svg
+      dark: /icons/dashboard-dark.svg
+      width: 44
+      height: 44
+    title: A 1980s dashboard
+    details: "Lit and unlit segments, a redline, a rising tachometer, a KITT scanner, seven-segment numbers, or all of it in one keyword: theme='vfd', 'amber' or 'kitt'."
+    link: /manual/tutorial/11-dashboard
+    linkText: A 1980s dashboard
+  - icon:
+      light: /icons/fortran.svg
+      dark: /icons/fortran-dark.svg
+      width: 44
+      height: 44
+    title: Standard Fortran, small
+    details: "Fortran 2008, five modules and one small dependency (FACE, ANSI colours), fetched by fobis fetch or fpm. Tested on every push with gfortran 16.2, ifx 2026.2 and nvfortran 26.9."
+    link: /guide/install
+    linkText: Installation
 ---
 
-<div class="showcase">
+<script setup>
+import { VPTeamMembers } from 'vitepress/theme-without-fonts'
 
-![a pretend CFD run: a mesh bar, then nested time-step and Newton bars, with checkpoints printed above, a residual and the ETA, and a closing summary](/gifs/hero.gif){.gif}
-
-<p class="caption">A (pretend) CFD run: <a href="/forbear/manual/tutorial/07-nested">nested bars</a>, <a href="/forbear/manual/tutorial/06-terminal">messages above the bar</a>, <a href="/forbear/manual/tutorial/04-reports">ETA and summary</a>. Every frame is drawn by forbear.</p>
-
-</div>
+const authors = [
+  {
+    avatar: 'https://github.com/szaghi.png',
+    name: 'Stefano Zaghi',
+    title: 'Chief Yak Shaver & Serial Library Resurrector',
+    desc: 'Gave initialize eighty optional arguments to move a bar from left to right, then gave the bar a redline.',
+    links: [{ icon: 'github', link: 'https://github.com/szaghi' }],
+  },
+]
+</script>
 
 ## Quick start
 
@@ -99,7 +126,55 @@ Initialize the bar, start it, update it at every step: this is a whole program.
 
 <<< @/examples/output/minimal.ansi{ansi}
 
-## A 1980s dashboard
+Build it from the sources, install the latest release, or add it to the dependencies of your project:
+
+::: code-group
+
+```bash [From the sources]
+git clone https://github.com/szaghi/forbear && cd forbear
+fobis fetch                                                   # FACE
+fobis build --mode static-gnu                                 # static/libforbear.a (FACE inside), modules in static/mod
+fobis build --mode tests-gnu && bash scripts/run_tests.sh     # the tests, expected failures included
+```
+
+```bash [One-line installer]
+# the latest release (FACE included) into ~/.local, usable through pkg-config
+curl -fsSL https://github.com/szaghi/forbear/releases/latest/download/install.sh | bash
+```
+
+```ini [FoBiS dependency]
+[dependencies]
+deps_dir = src/third_party
+FACE     = https://github.com/szaghi/FACE :: branch=master      # forbear's own dependency: fobis fetch is not transitive
+forbear  = https://github.com/szaghi/forbear :: branch=master
+```
+
+```toml [fpm dependency]
+[dependencies]
+forbear = { git = "https://github.com/szaghi/forbear", branch = "master" }
+```
+
+:::
+
+The [tutorial](/manual/tutorial/01-first-bar) grows this bar step by step, up to nested loops, batch logs and a 1980s
+dashboard; the [cookbook](/manual/cookbook) has a short recipe for each "how do I ...?"; the
+[reference](/guide/features) maps every keyword to its page; the [installation](/guide/install) page has every option
+of every build.
+
+## Gallery
+
+Three recordings of real runs in a terminal, then every kind of output forbear draws, each the real output of a
+program of the docs (at the end of the run or while running); each title leads to its recipe in the
+[cookbook](/manual/cookbook).
+
+### A (pretend) CFD run
+
+![a pretend CFD run: a mesh bar, then nested time-step and Newton bars, with checkpoints printed above, a residual and the ETA, and a closing summary](/gifs/hero.gif){.gif}
+
+[Nested bars](/manual/tutorial/07-nested), [messages above the bar](/manual/tutorial/06-terminal),
+[ETA and summary](/manual/tutorial/04-reports). Every frame is drawn by forbear.
+
+### A 1980s dashboard
 
 Segments lit and unlit, a redline, a rising tachometer, a scanner and seven-segment numbers: `theme`, `bar_zones`,
 `bar_profile`, `pulse_trail` and `digits`.
@@ -108,18 +183,13 @@ Segments lit and unlit, a redline, a rising tachometer, a scanner and seven-segm
 
 All of it in [chapter 11 of the tutorial](/manual/tutorial/11-dashboard).
 
-## 40 spinners
+### 40 spinners
 
 Every spinner of forbear is a bar too: here eighteen of them, each one a bar on its own line.
 
 ![eighteen spinners animating, one per line](/gifs/spinners.gif){.gif}
 
 The whole catalogue is in [Spinners](/guide/spinners).
-
-## Gallery
-
-Every kind of output forbear draws, each the real output of a program of the docs (on a terminal, at the end of the
-run or while running); the title leads to its recipe in the [cookbook](/manual/cookbook).
 
 ### The bar
 
@@ -261,13 +331,25 @@ run or while running); the title leads to its recipe in the [cookbook](/manual/c
 
 <<< @/examples/output/scale_narrow.ansi{ansi}
 
-## Where next
-
-Learn forbear step by step in the [tutorial](/manual/tutorial/01-first-bar), find quick answers in the
-[cookbook](/manual/cookbook), look up every keyword in the [reference](/guide/features).
-
 ## Authors
 
-- Stefano Zaghi — [@szaghi](https://github.com/szaghi)
+<VPTeamMembers size="medium" :members="authors" />
 
-Contributions are welcome — see the [Contributing](/guide/contributing) page.
+Contributions are welcome: see the [Contributing](/guide/contributing) page.
+
+## License
+
+forbear is available under your choice of license:
+
+| License | SPDX | File |
+|---|---|---|
+| GNU General Public License v3 | `GPL-3.0-or-later` | [LICENSE.gpl3.md](https://github.com/szaghi/forbear/blob/master/LICENSE.gpl3.md) |
+| BSD 2-Clause | `BSD-2-Clause` | [LICENSE.bsd-2.md](https://github.com/szaghi/forbear/blob/master/LICENSE.bsd-2.md) |
+| BSD 3-Clause | `BSD-3-Clause` | [LICENSE.bsd-3.md](https://github.com/szaghi/forbear/blob/master/LICENSE.bsd-3.md) |
+| MIT | `MIT` | [LICENSE.mit.md](https://github.com/szaghi/forbear/blob/master/LICENSE.mit.md) |
+
+This site ships a 712-byte subset of Cascadia Mono, renamed "Forbear Segments", for the seven-segment digits; it keeps
+its own license, the SIL Open Font License 1.1
+([forbear-segments-OFL.txt](https://github.com/szaghi/forbear/blob/master/docs/public/fonts/forbear-segments-OFL.txt)).
+
+© [Stefano Zaghi](https://github.com/szaghi)

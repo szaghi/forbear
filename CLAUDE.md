@@ -207,7 +207,7 @@ forbear (facade) ── bar_object (forbear_bar_object.F90) ── element_objec
   preview with `npx vitepress dev` to skip it). `config.mts` sets the es2022 target for both `build` and dev
   `optimizeDeps`, and pre-bundles `mermaid` in dev. Without these, the build fails, or the dev site is blank because
   the CommonJS dependencies of a newer mermaid reach the browser unbundled. The custom theme (`docs/.vitepress/theme/`) uses the Catppuccin Latte palette in light
-  mode and Mocha in dark mode, the GIFs' palette, plus the `img.gif` and `.showcase` styles.
+  mode and Mocha in dark mode, the GIFs' palette, plus the `img.gif` style.
 - Visual identity: "Shiro-nuki" (Sumi family), applied from the 2026-11-10 identity kit. The marks in `docs/public`
   (`logo*.svg`, `logo-nav*.svg`, `favicon*`, `icons/*.svg`, light and `-dark`) are generated geometry: never edit or
   recolour them by hand, and never use a light mark on a dark ground or the reverse. Below 48 px use `logo-nav*` or the

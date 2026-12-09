@@ -58,26 +58,9 @@ img.gif {
   box-shadow: var(--forbear-shadow);
 }
 
-/* the showcase of the home page */
-.showcase {
-  max-width: 1152px;
-  margin: 0 auto;
-  padding: 56px 24px 48px;
-}
-
 /* the logo of the hero: ink on paper, no halo */
 .VPHero .image-bg {
   background-image: none;
   filter: none;
   opacity: 0;
-}
-
-.showcase img.gif {
-  margin: 0 auto 1rem;
-}
-
-.showcase .caption {
-  text-align: center;
-  font-size: 0.9rem;
-  color: var(--vp-c-text-2);
 }
