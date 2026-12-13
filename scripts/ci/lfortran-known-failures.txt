@@ -3,22 +3,21 @@
 #
 # With LFortran's main at 0.69.0-1421-g4c7b34fa2 (ghcr.io/szaghi/fortran-toolchains:lfortran-0.69-lite) and
 # --realloc-lhs-arrays, everything compiles and the 15 expected-failure tests pass; the 13 regular tests fail, all from
-# one bug: UCS4 strings drawn by the bar are corrupted. In forbear_bar_object, unlit_cells returns
-# repeat(render(self%empty_char, plain), n) as four 1-byte characters packed into one UCS4 character
-# (757935405 = 0x2D2D2D2D for '----') followed by garbage; gfortran gives 45 45 45 45. Not reduced yet: standalone
-# reproducers of the same chain (render, repeat, concatenation, kind conversion, derived-type copies, a generic with
-# default and UCS4 specifics) do not trigger it. When this list is empty, make LFortran blocking: drop it from
-# NONBLOCKING_FAMILIES in scripts/ci/matrix.sh.
-forbear_test            ucs4-corruption  not reduced (the spinner string arrives as "â ")
-forbear_test_dashboard  ucs4-corruption  not reduced
-forbear_test_elements   ucs4-corruption  not reduced
-forbear_test_finish     ucs4-corruption  not reduced
-forbear_test_formats    ucs4-corruption  not reduced
-forbear_test_frequency  ucs4-corruption  not reduced
-forbear_test_profile    ucs4-corruption  not reduced
-forbear_test_range      ucs4-corruption  not reduced
-forbear_test_scanner    ucs4-corruption  not reduced
-forbear_test_suspend    ucs4-corruption  not reduced
-forbear_test_template   ucs4-corruption  not reduced
-forbear_test_terminal   ucs4-corruption  not reduced
-forbear_test_zones      ucs4-corruption  not reduced
+# one bug: UCS4 strings drawn by the bar are corrupted. forbear_bar_object calls REPEAT on a UCS4 string (unlit_cells)
+# and on a default-kind one (compact_real); two REPEAT calls of different kinds in one module make LFortran build the
+# UCS4 result 1 byte per character (757935405 = 0x2D2D2D2D for '----'; gfortran gives 45 45 45 45).
+# lfortran/lfortran#19038 (our reproducer: issuecomment-7673264161). When this list is empty, make LFortran blocking:
+# drop it from NONBLOCKING_FAMILIES in scripts/ci/matrix.sh.
+forbear_test            repeat-kinds     lfortran#19038 (the spinner string arrives as "â ")
+forbear_test_dashboard  repeat-kinds     lfortran#19038
+forbear_test_elements   repeat-kinds     lfortran#19038
+forbear_test_finish     repeat-kinds     lfortran#19038
+forbear_test_formats    repeat-kinds     lfortran#19038
+forbear_test_frequency  repeat-kinds     lfortran#19038
+forbear_test_profile    repeat-kinds     lfortran#19038
+forbear_test_range      repeat-kinds     lfortran#19038
+forbear_test_scanner    repeat-kinds     lfortran#19038
+forbear_test_suspend    repeat-kinds     lfortran#19038
+forbear_test_template   repeat-kinds     lfortran#19038
+forbear_test_terminal   repeat-kinds     lfortran#19038
+forbear_test_zones      repeat-kinds     lfortran#19038
