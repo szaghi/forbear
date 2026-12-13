@@ -194,9 +194,12 @@ forbear (facade) ── bar_object (forbear_bar_object.F90) ── element_objec
   pinned at `@v1` (repo `~/fortran/fortran-toolchains`), rendered from the `fobos` `[scaffold]` section:
   `toolchain = linux-gnu` is the `gnu-16.2` image (gfortran 16.2, FoBiS, formal), where `ci.yml` (coverage), `docs.yml`,
   `fpm.yml` (`fpm = true`) and `docs-examples.yml` (`docs_examples = docs/examples`: `docs_examples.sh` must leave it
-  unchanged) run; `matrix.yml` (`matrix = linux-gnu linux-oneapi linux-nvhpc`) runs the project's
+  unchanged) run; `matrix.yml` (`matrix = linux-gnu linux-oneapi linux-nvhpc linux-lfortran`) runs the project's
   `scripts/ci/matrix.sh` (`tests-<family>-debug`, then `scripts/run_tests.sh`) with gfortran 16.2, ifx 2026.2 and
-  nvfortran 26.9 in their images (no compatibility floor: fortran-toolchains #2 rule 3). ci.yml's coverage runs `fobis rule --ex makecoverage-analysis`, which removes FACE's coverage
+  nvfortran 26.9 in their images (no compatibility floor: fortran-toolchains #2 rule 3). LFortran is in
+  `NONBLOCKING_FAMILIES`: `scripts/ci/evaluate.sh` (mode `tests-lfortran`, against
+  `scripts/ci/lfortran-known-failures.txt`, always exit 0) until that list is empty; its header names the bug in the
+  way (UCS4 strings of the bar corrupted, not reduced yet). ci.yml's coverage runs `fobis rule --ex makecoverage-analysis`, which removes FACE's coverage
   data and calls `scripts/compute-coverage.sh` to write `docs/public/coverage.json` (`{"pct":"…"}`). That file is a
   generated artifact: do not commit it. The release tarball bundles FACE (the reusable
   `release.yml`'s `bundle-dependencies`), so the one-line installer `scripts/install.sh` fetches nothing.

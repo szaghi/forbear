@@ -1,0 +1,24 @@
+# The forbear tests that fail with LFortran, read by scripts/ci/evaluate.sh: `name  category  note`.
+# A test that fails and is not listed is a regression; a listed one that passes is fixed: remove it.
+#
+# With LFortran's main at 0.69.0-1421-g4c7b34fa2 (ghcr.io/szaghi/fortran-toolchains:lfortran-0.69-lite) and
+# --realloc-lhs-arrays, everything compiles and the 15 expected-failure tests pass; the 13 regular tests fail, all from
+# one bug: UCS4 strings drawn by the bar are corrupted. In forbear_bar_object, unlit_cells returns
+# repeat(render(self%empty_char, plain), n) as four 1-byte characters packed into one UCS4 character
+# (757935405 = 0x2D2D2D2D for '----') followed by garbage; gfortran gives 45 45 45 45. Not reduced yet: standalone
+# reproducers of the same chain (render, repeat, concatenation, kind conversion, derived-type copies, a generic with
+# default and UCS4 specifics) do not trigger it. When this list is empty, make LFortran blocking: drop it from
+# NONBLOCKING_FAMILIES in scripts/ci/matrix.sh.
+forbear_test            ucs4-corruption  not reduced (the spinner string arrives as "â ")
+forbear_test_dashboard  ucs4-corruption  not reduced
+forbear_test_elements   ucs4-corruption  not reduced
+forbear_test_finish     ucs4-corruption  not reduced
+forbear_test_formats    ucs4-corruption  not reduced
+forbear_test_frequency  ucs4-corruption  not reduced
+forbear_test_profile    ucs4-corruption  not reduced
+forbear_test_range      ucs4-corruption  not reduced
+forbear_test_scanner    ucs4-corruption  not reduced
+forbear_test_suspend    ucs4-corruption  not reduced
+forbear_test_template   ucs4-corruption  not reduced
+forbear_test_terminal   ucs4-corruption  not reduced
+forbear_test_zones      ucs4-corruption  not reduced
